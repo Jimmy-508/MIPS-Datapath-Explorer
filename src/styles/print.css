@@ -1,0 +1,88 @@
+/* ================================================================
+   HIGH-CONTRAST A4 PRINT STYLESHEET
+   - Hides all web UI chrome (.no-print)
+   - Forces pure white background & crisp black ink regardless of Dark Mode
+   - Keeps each major circuit diagram intact on its own page without clipping
+   ================================================================ */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+  }
+
+  html,
+  body,
+  .app-root,
+  .main-content {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-document {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .print-doc-header {
+    margin-bottom: 10px !important;
+    padding-bottom: 6px !important;
+  }
+
+  .print-sheet {
+    border-bottom: none !important;
+    padding: 0 !important;
+    margin: 0 0 12px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  .print-sheet:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .print-sheet .dp-svg {
+    width: 100% !important;
+    max-height: 158mm !important;
+    height: auto !important;
+  }
+
+  .orient-portrait .print-sheet .dp-svg {
+    max-height: 220mm !important;
+  }
+
+  .tb-table-card {
+    border: 1px solid #000000 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .tb-table th,
+  .tb-table td {
+    border: 1px solid #222222 !important;
+    color: #000000 !important;
+  }
+
+  .tb-table th {
+    background: #f1f5f9 !important;
+  }
+
+  .dp-flow-pulse {
+    display: none !important;
+  }
+}
