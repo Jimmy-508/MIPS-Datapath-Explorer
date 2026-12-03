@@ -1,4 +1,4 @@
-# MIPS Datapath Explorer V2.0
+# MIPS Datapath Explorer V2.1
 
 繁體中文零基礎互動式單週期 MIPS CPU 資料通道教學網站與期末考列印講義系統。
 
@@ -6,6 +6,15 @@
 
 - **線上教學網站（GitHub Pages）**：https://jimmy-508.github.io/MIPS-Datapath-Explorer/
 - **GitHub Repository**：https://github.com/Jimmy-508/MIPS-Datapath-Explorer
+
+## 版本紀錄
+
+- **V2.1.0（手機版介面最佳化）**：
+  - 頂部標題列支援展開／收合切換（手機直向預設為單列精簡工具列，桌面維持完整呈現並支援手動收合，偏好儲存於 `localStorage`）。
+  - 建立共用水平滑動導覽元件 `ScrollableNav`，將零基礎課程列、學習步驟列、完整電路解析功能列與次級指令／題目導覽全面改為單列水平滑動，支援自動對齊目前項目、邊緣滑動淡出提示、44×44px 觸控面積、鍵盤方向鍵及 `prefers-reduced-motion`。
+  - 大幅釋放手機直向垂直空間，使核心教學圖形更早進入首屏可視範圍。
+- **V2.0.0（零基礎教學重構與視覺改版）**：
+  - 預設入口改為「零基礎學習模式」（7 課先備知識＋四條指令五層漸進課程）、全面重繪 1440×860 單週期完整資料通道 SVG、新增三種版本 A4 列印講義與 16 項單週期模擬測試。
 
 ---
 

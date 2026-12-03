@@ -3,6 +3,7 @@ import { ArrowRight, HelpCircle, RotateCcw, SlidersHorizontal } from 'lucide-rea
 import { DEFAULT_INSTRUCTIONS } from '../../data/instructionsData';
 import { simulateSingleCycle } from '../../engine/simulator';
 import { InstructionConfig, InstructionKind } from '../../types/mips';
+import { ScrollableNav } from '../common/ScrollableNav';
 import { DatapathCanvas } from '../svg/DatapathCanvas';
 import { FullDatapathSvg } from '../svg/FullDatapathSvg';
 import { Fig418Table } from '../tables/TextbookTables';
@@ -344,8 +345,14 @@ export const BeginnerInstructionCourse: React.FC<BeginnerInstructionCourseProps>
 
   return (
     <div className="beginner-stage">
-      {/* Compact Layer Progress Bar */}
-      <div className="layer-stepper">
+      {/* Single-Row Horizontal Scrollable Layer Progress Bar */}
+      <ScrollableNav
+        ariaLabel="指令五層學習階段"
+        activeKey={currentSlide.layer}
+        className="steps-scroll-wrap"
+        listClassName="layer-stepper"
+        fadeSurface="page"
+      >
         {[
           { layer: 1, label: '1. 任務目標' },
           { layer: 2, label: '2. 資料移動' },
@@ -360,6 +367,8 @@ export const BeginnerInstructionCourse: React.FC<BeginnerInstructionCourseProps>
             <button
               key={item.layer}
               type="button"
+              role="tab"
+              aria-selected={isCurrent}
               className={`layer-step-chip ${isCurrent ? 'is-active' : ''} ${isDone ? 'is-done' : ''}`}
               onClick={() => firstIdx >= 0 && goSlide(firstIdx)}
             >
@@ -367,7 +376,7 @@ export const BeginnerInstructionCourse: React.FC<BeginnerInstructionCourseProps>
             </button>
           );
         })}
-      </div>
+      </ScrollableNav>
 
       {/* Main Single-Focus Stage */}
       <article className="focus-card">

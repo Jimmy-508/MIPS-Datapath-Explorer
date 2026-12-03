@@ -19,6 +19,7 @@ import {
   InstructionKind,
 } from '../../types/mips';
 import { BitFieldBar } from '../common/BitFieldBar';
+import { ScrollableNav } from '../common/ScrollableNav';
 import { SignalDetailCard } from '../common/SignalDetailCard';
 import { DatapathCanvas } from '../svg/DatapathCanvas';
 import { FullDatapathSvg } from '../svg/FullDatapathSvg';
@@ -159,10 +160,18 @@ export const InstructionGuide: React.FC<InstructionGuideProps> = ({
             <span className="guide-purpose">{config.purpose}</span>
           </div>
           {instructionKind === 'beq' && (
-            <div className="beq-switcher">
-              <span className="switcher-label">分支案例切換：</span>
+            <ScrollableNav
+              ariaLabel="beq 分支案例切換"
+              activeKey={beqCase}
+              className="beq-scroll-wrap"
+              listClassName="beq-switcher"
+              fadeSurface="surface"
+            >
+              <span className="switcher-label">分支案例：</span>
               <button
                 type="button"
+                role="tab"
+                aria-selected={beqCase === 'equal'}
                 className={`pill-btn ${beqCase === 'equal' ? 'is-active' : ''}`}
                 onClick={() => applyBeqPreset('equal')}
               >
@@ -170,6 +179,8 @@ export const InstructionGuide: React.FC<InstructionGuideProps> = ({
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={beqCase === 'not-equal'}
                 className={`pill-btn ${beqCase === 'not-equal' ? 'is-active' : ''}`}
                 onClick={() => applyBeqPreset('not-equal')}
               >
@@ -177,12 +188,14 @@ export const InstructionGuide: React.FC<InstructionGuideProps> = ({
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={beqCase === 'negative'}
                 className={`pill-btn ${beqCase === 'negative' ? 'is-active' : ''}`}
                 onClick={() => applyBeqPreset('negative')}
               >
                 負數位移往回跳（offset=-2 → PC=996）
               </button>
-            </div>
+            </ScrollableNav>
           )}
         </div>
         <div className="mode-toggle-group">

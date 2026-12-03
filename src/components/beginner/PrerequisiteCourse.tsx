@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, HelpCircle, RotateCcw } from 'lucide-react';
+import { ScrollableNav } from '../common/ScrollableNav';
 
 interface PrerequisiteCourseProps {
   onFinishToInstructions: () => void;
@@ -97,12 +98,20 @@ export const PrerequisiteCourse: React.FC<PrerequisiteCourseProps> = ({
 
   return (
     <div className="beginner-stage">
-      {/* Compact Lesson Stepper */}
-      <div className="prereq-pills">
+      {/* Single-Row Horizontal Scrollable Lesson Stepper */}
+      <ScrollableNav
+        ariaLabel="先備知識學習步驟"
+        activeKey={stepIdx}
+        className="steps-scroll-wrap"
+        listClassName="prereq-pills"
+        fadeSurface="page"
+      >
         {LESSONS.map((item, idx) => (
           <button
             key={item.id}
             type="button"
+            role="tab"
+            aria-selected={idx === stepIdx}
             className={`prereq-pill ${idx === stepIdx ? 'is-active' : ''} ${
               idx < stepIdx ? 'is-done' : ''
             }`}
@@ -111,7 +120,7 @@ export const PrerequisiteCourse: React.FC<PrerequisiteCourseProps> = ({
             {item.short}
           </button>
         ))}
-      </div>
+      </ScrollableNav>
 
       {/* Main Single-Focus Learning Card */}
       <article className="focus-card">

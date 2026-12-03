@@ -4,6 +4,7 @@ import { CONTROL_SIGNALS_DATA, MAIN_CONTROL_ORDER } from '../../data/controlSign
 import { EXAM_QUESTIONS } from '../../data/examQuestions';
 import { simulateSingleCycle } from '../../engine/simulator';
 import { BitFieldBar } from '../common/BitFieldBar';
+import { ScrollableNav } from '../common/ScrollableNav';
 import { DatapathCanvas } from '../svg/DatapathCanvas';
 import { FullDatapathSvg } from '../svg/FullDatapathSvg';
 
@@ -133,19 +134,27 @@ export const ExamPractice: React.FC = () => {
 
   return (
     <div className="quiz-layout">
-      {/* Question selector bar */}
-      <div className="quiz-selector">
+      {/* Single-Row Horizontal Scrollable Question Selector */}
+      <ScrollableNav
+        ariaLabel="期末考練習題目切換"
+        activeKey={qIdx}
+        className="quiz-scroll-wrap"
+        listClassName="quiz-selector"
+        fadeSurface="page"
+      >
         {EXAM_QUESTIONS.map((q, idx) => (
           <button
             key={q.id}
             type="button"
+            role="tab"
+            aria-selected={idx === qIdx}
             className={`pill-btn ${idx === qIdx ? 'is-active' : ''}`}
             onClick={() => resetQuestion(idx)}
           >
             <span className="badge-diff">{q.difficulty}</span> {q.title}
           </button>
         ))}
-      </div>
+      </ScrollableNav>
 
       <div className="quiz-grid">
         {/* Left: Exam prompt + interactive answer form */}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { InstructionKind } from '../../types/mips';
+import { ScrollableNav } from '../common/ScrollableNav';
 import { BeginnerInstructionCourse } from './BeginnerInstructionCourse';
 import { PrerequisiteCourse } from './PrerequisiteCourse';
 
@@ -24,9 +25,15 @@ export const BeginnerHub: React.FC<BeginnerHubProps> = ({
 
   return (
     <div className="beginner-hub">
-      {/* Clean top course track bar */}
+      {/* Single-row horizontal scrollable course bar on mobile, centered on desktop */}
       <div className="track-bar">
-        <div className="track-bar-list" role="tablist" aria-label="零基礎學習路線">
+        <ScrollableNav
+          ariaLabel="零基礎學習路線"
+          activeKey={track}
+          className="track-bar-scroll"
+          listClassName="track-bar-list"
+          fadeSurface="surface"
+        >
           {TRACKS.map((t) => (
             <button
               key={t.id}
@@ -40,7 +47,7 @@ export const BeginnerHub: React.FC<BeginnerHubProps> = ({
               <span className="track-sub">{t.sub}</span>
             </button>
           ))}
-        </div>
+        </ScrollableNav>
       </div>
 
       {track === 'prereq' ? (

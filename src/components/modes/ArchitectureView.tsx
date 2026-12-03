@@ -9,6 +9,7 @@ import {
   WireTone,
 } from '../../types/mips';
 import { SignalDetailCard } from '../common/SignalDetailCard';
+import { ScrollableNav } from '../common/ScrollableNav';
 import { DatapathCanvas } from '../svg/DatapathCanvas';
 import { Fig42BasicSvg } from '../svg/Fig42BasicSvg';
 import { Fig411IntegratedSvg } from '../svg/Fig411IntegratedSvg';
@@ -194,9 +195,17 @@ export const ArchitectureView: React.FC = () => {
 
   return (
     <div className="arch-layout">
-      <div className="subtab-bar">
+      <ScrollableNav
+        ariaLabel="完整架構檢視子頁面"
+        activeKey={subTab}
+        className="subtab-scroll-wrap"
+        listClassName="subtab-bar"
+        fadeSurface="page"
+      >
         <button
           type="button"
+          role="tab"
+          aria-selected={subTab === 'layers'}
           className={`seg-btn ${subTab === 'layers' ? 'is-active' : ''}`}
           onClick={() => setSubTab('layers')}
         >
@@ -204,6 +213,8 @@ export const ArchitectureView: React.FC = () => {
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected={subTab === 'evolution'}
           className={`seg-btn ${subTab === 'evolution' ? 'is-active' : ''}`}
           onClick={() => setSubTab('evolution')}
         >
@@ -211,12 +222,14 @@ export const ArchitectureView: React.FC = () => {
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected={subTab === 'tables'}
           className={`seg-btn ${subTab === 'tables' ? 'is-active' : ''}`}
           onClick={() => setSubTab('tables')}
         >
           課本控制對照表與真值表（圖 4.12～4.22）
         </button>
-      </div>
+      </ScrollableNav>
 
       {subTab === 'layers' && (
         <div className="workspace-3col">
@@ -306,11 +319,19 @@ export const ArchitectureView: React.FC = () => {
 
       {subTab === 'evolution' && (
         <div className="evolution-container">
-          <div className="evolution-stepper">
+          <ScrollableNav
+            ariaLabel="架構演進圖表步驟"
+            activeKey={evolutionId}
+            className="evo-scroll-wrap"
+            listClassName="evolution-stepper"
+            fadeSurface="page"
+          >
             {EVOLUTION_STEPS.map((st, idx) => (
               <button
                 key={st.id}
                 type="button"
+                role="tab"
+                aria-selected={evolutionId === st.id}
                 className={`evo-step-btn ${evolutionId === st.id ? 'is-active' : ''}`}
                 onClick={() => setEvolutionId(st.id)}
               >
@@ -321,7 +342,7 @@ export const ArchitectureView: React.FC = () => {
                 </div>
               </button>
             ))}
-          </div>
+          </ScrollableNav>
 
           <div className="evo-reason-banner">
             <div>

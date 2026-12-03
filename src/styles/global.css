@@ -2299,3 +2299,315 @@ text.dp-label-halo {
     padding: 12px;
   }
 }
+
+/* ================================================================
+   V2.1 MOBILE UX OPTIMIZATION
+   - Reusable ScrollableNav (single-row horizontal swipe + edge fades)
+   - Collapsible Top Header (single compact row on mobile by default)
+   - 44x44px touch targets & prefers-reduced-motion support
+   ================================================================ */
+.snav-wrap {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  --snav-fade-color: var(--bg-surface);
+}
+
+.snav-fade-surface {
+  --snav-fade-color: var(--bg-surface);
+}
+
+.snav-fade-subtle {
+  --snav-fade-color: var(--bg-subtle);
+}
+
+.snav-fade-page {
+  --snav-fade-color: var(--bg-page);
+}
+
+.snav-wrap::before,
+.snav-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.snav-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--snav-fade-color) 18%, transparent);
+}
+
+.snav-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--snav-fade-color) 18%, transparent);
+}
+
+.snav-wrap.has-left-fade::before,
+.snav-wrap.has-right-fade::after {
+  opacity: 1;
+}
+
+.snav-scroller {
+  display: flex;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scroll-behavior: smooth;
+}
+
+.snav-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.snav-scroller > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Center naturally on desktop when content fits; stay left-aligned on overflow! */
+.track-bar-scroll,
+.steps-scroll-wrap {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.track-bar-scroll {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.track-bar-scroll .track-bar-list {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  justify-content: flex-start;
+  padding: 5px;
+  gap: 6px;
+}
+
+.steps-scroll-wrap .prereq-pills,
+.steps-scroll-wrap .layer-stepper {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 2px;
+}
+
+/* Collapsible Top Bar */
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.brand-short {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.mode-nav-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.top-bar.is-collapsed {
+  flex-wrap: nowrap;
+  padding: 4px 12px;
+  gap: 10px;
+}
+
+.top-bar.is-collapsed .brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+
+.top-bar.is-collapsed .top-bar-brand {
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.top-bar.is-collapsed .mode-nav-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.top-bar.is-collapsed .nav-tab {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* Advanced sub-nav horizontal scroll wrappers */
+.adv-tabs-scroll,
+.inst-tabs-scroll,
+.subtab-scroll-wrap,
+.evo-scroll-wrap,
+.quiz-scroll-wrap,
+.beq-scroll-wrap {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.adv-tabs-scroll .adv-tabs,
+.inst-tabs-scroll .inst-tabs,
+.subtab-scroll-wrap .subtab-bar,
+.quiz-scroll-wrap .quiz-selector,
+.beq-scroll-wrap .beq-switcher {
+  gap: 6px;
+  margin-top: 0;
+}
+
+.evo-scroll-wrap .evolution-stepper {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.evo-scroll-wrap .evo-step-btn {
+  flex: 1 0 185px;
+}
+
+/* Mobile Portrait & Small Tablet Optimization (<= 768px) */
+@media (max-width: 768px) {
+  .top-bar.is-expanded {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .top-bar.is-expanded .top-bar-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .top-bar.is-expanded .brand-title {
+    font-size: 15px;
+  }
+
+  .top-bar.is-expanded .brand-sub {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .top-bar.is-expanded .mode-nav-scroll {
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .top-bar.is-collapsed {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .top-bar.is-collapsed .brand-short {
+    font-size: 13.5px;
+  }
+
+  .top-bar .nav-tab,
+  .touch-target,
+  .track-tab,
+  .prereq-pill,
+  .layer-step-chip,
+  .adv-tab,
+  .inst-tab,
+  .subtab-bar .seg-btn,
+  .quiz-selector .pill-btn,
+  .beq-switcher .pill-btn {
+    min-height: 44px;
+  }
+
+  .touch-target {
+    min-width: 44px;
+    padding: 0 8px;
+  }
+
+  .track-bar-scroll {
+    width: 100%;
+  }
+
+  .steps-scroll-wrap {
+    width: 100%;
+  }
+
+  .track-tab {
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+
+  .prereq-pill,
+  .layer-step-chip {
+    padding: 8px 14px;
+    font-size: 13.5px;
+  }
+
+  .adv-subnav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .adv-tabs-scroll,
+  .inst-tabs-scroll {
+    width: 100%;
+  }
+
+  .evo-scroll-wrap .evo-step-btn {
+    flex: 0 0 auto;
+    min-height: 48px;
+  }
+
+  .main-beginner {
+    padding: 8px 10px 20px;
+  }
+
+  .beginner-hub,
+  .beginner-stage {
+    gap: 8px;
+  }
+
+  .focus-card {
+    padding: 14px 14px 14px;
+    border-radius: 16px;
+    gap: 10px;
+  }
+
+  .focus-question {
+    font-size: 21px;
+    line-height: 1.32;
+  }
+
+  .focus-takeaway {
+    font-size: 16px;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .snav-scroller {
+    scroll-behavior: auto;
+  }
+  .snav-wrap::before,
+  .snav-wrap::after {
+    transition: none;
+  }
+  .dp-flow-pulse {
+    animation: none;
+  }
+}
